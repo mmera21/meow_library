@@ -46,9 +46,9 @@ ActiveAdmin.register Product do
       f.input :title
       f.input :author
       f.input :description
-      f.input :price
+      f.input :price, min: 0.01, step: 0.01
       f.input :on_sale
-      f.input :sale_price
+      f.input :sale_price, min: 0.01, step: 0.01
       f.input :image, as: :file, label: "Cover",
                       hint: (image_tag(f.object.image.variant(:thumb)) if f.object.image.attached?)
     end
