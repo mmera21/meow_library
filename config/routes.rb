@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   devise_for :users
 
   root "products#index"
+  get "search", to: "products#search", as: :search
   resources :products, only: %i[index show]
   resources :categories, only: %i[show]
   get "pages/:slug", to: "pages#show", as: :page

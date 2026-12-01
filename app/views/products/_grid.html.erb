@@ -2,6 +2,9 @@
   <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">
     <%= render partial: "products/product", collection: products %>
   </div>
+  <div class="d-flex justify-content-center mt-4">
+    <%= paginate products %>
+  </div>
 <% else %>
   <p class="text-muted">No books found.</p>
 <% end %>
