@@ -1,0 +1,8 @@
+<%= form_with url: search_path, method: :get, class: "d-flex gap-2 mt-2 mt-lg-0", role: "search" do %>
+  <%= select_tag :category_id,
+                 options_from_collection_for_select(nav_categories, :id, :name, params[:category_id]),
+                 include_blank: "All genres", class: "form-select form-select-sm", "aria-label": "Genre" %>
+  <%= search_field_tag :keyword, params[:keyword], placeholder: "Search books",
+                       class: "form-control form-control-sm", "aria-label": "Search books" %>
+  <%= submit_tag "Search", class: "btn btn-light btn-sm", name: nil %>
+<% end %>
