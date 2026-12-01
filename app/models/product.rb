@@ -27,6 +27,22 @@ class Product < ApplicationRecord
     %w[categories product_categories]
   end
 
+  def self.keyword_search(keyword, category_id = nil)
+    products = all
+
+    if keyword.present?
+      term = "%#{sanitize_sql_like(keyword.downcase)}%"
+      products = products.where("LOWER(products.title) LIKE :term OR LOWER(products.description) LIKE :term",
+                                term: term)
+    end
+
+    if category_id.present?
+      products = products.where(id: ProductCategory.where(category_id: category_id).select(:product_id))
+    end
+
+    products
+  end
+
   def current_price
     on_sale? && sale_price.present? ? sale_price : price
   end

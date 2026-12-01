@@ -1,0 +1,13 @@
+<% content_for :title, "Search | Meow Library" %>
+
+<h1 class="h3 mb-3">
+  <% if @keyword.present? %>
+    Results for "<%= @keyword %>"
+  <% else %>
+    All books
+  <% end %>
+  <% if @category %>in <%= @category.name %><% end %>
+  <small class="text-muted">(<%= @products.total_count %>)</small>
+</h1>
+
+<%= render "products/grid", products: @products %>
