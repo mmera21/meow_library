@@ -1,0 +1,18 @@
+<% content_for :title, "My orders | Meow Library" %>
+
+<h1 class="h3 mb-4">My orders</h1>
+
+<% if @orders.empty? %>
+  <p class="text-muted">You have no orders yet.</p>
+  <%= link_to "Browse books", root_path, class: "btn btn-dark" %>
+<% else %>
+  <% @orders.each do |order| %>
+    <section class="mb-5">
+      <h2 class="h5">
+        <%= link_to "Order ##{order.id}", order_path(order) %>
+        <small class="text-muted"><%= order.created_at.strftime("%B %-d, %Y") %>, <%= order.status %></small>
+      </h2>
+      <%= render "orders/invoice", order: order %>
+    </section>
+  <% end %>
+<% end %>

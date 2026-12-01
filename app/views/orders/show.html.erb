@@ -1,0 +1,10 @@
+<% content_for :title, "Order ##{@order.id} | Meow Library" %>
+
+<h1 class="h3">Order #<%= @order.id %></h1>
+<p class="mb-1">Placed on <%= @order.created_at.strftime("%B %-d, %Y") %></p>
+<p class="mb-1">Status: <span class="badge text-bg-secondary"><%= @order.status.capitalize %></span></p>
+<p class="mb-4">Ship to: <%= @order.shipping_address %></p>
+
+<%= render "orders/invoice", order: @order %>
+
+<%= link_to "All my orders", orders_path, class: "btn btn-outline-dark" %>

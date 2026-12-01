@@ -57,6 +57,6 @@
 
   <div class="d-flex justify-content-between align-items-center">
     <%= link_to "← Continue shopping", root_path, class: "btn btn-outline-secondary" %>
-    <span class="text-muted small">Taxes are calculated at checkout.</span>
+    <%= link_to "Checkout", new_order_path, class: "btn btn-dark" %>
   </div>
 <% end %>
