@@ -22,6 +22,11 @@
       </ul>
       <%= render "shared/search_form" %>
       <ul class="navbar-nav ms-lg-3">
+        <li class="nav-item">
+          <%= link_to cart_path, class: "nav-link" do %>
+            Cart <span class="badge rounded-pill bg-light text-dark"><%= current_cart.count %></span>
+          <% end %>
+        </li>
         <% if user_signed_in? %>
           <li class="nav-item"><%= link_to "My account", edit_user_registration_path, class: "nav-link" %></li>
           <li class="nav-item">
