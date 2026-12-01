@@ -50,7 +50,7 @@ ActiveAdmin.register Product do
       f.input :on_sale
       f.input :sale_price, min: 0.01, step: 0.01
       f.input :image, as: :file, label: "Cover",
-                      hint: (image_tag(f.object.image.variant(:thumb)) if f.object.image.attached?)
+                                            hint: (image_tag(f.object.image.variant(:thumb)) if f.object.image.attached? && f.object.image.blob.persisted?)
     end
     f.inputs "Genres" do
       f.input :categories, as: :check_boxes, collection: Category.order(:name)
