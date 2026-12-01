@@ -9,5 +9,8 @@ Rails.application.routes.draw do
   resources :categories, only: %i[show]
   get "pages/:slug", to: "pages#show", as: :page
 
+  resource :cart, only: %i[show]
+  resources :cart_items, only: %i[create update destroy]
+
   get "up" => "rails/health#show", as: :rails_health_check
 end
