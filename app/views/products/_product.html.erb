@@ -13,6 +13,8 @@
       </h2>
       <p class="card-text small text-muted mb-2"><%= product.author %></p>
       <%= render "products/price", product: product %>
+        <%= button_to "Add to cart", cart_items_path(product_id: product.id),
+          class: "btn btn-sm btn-outline-dark w-100 mt-2" %>
     </div>
   </div>
 </div>
