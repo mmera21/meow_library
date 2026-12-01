@@ -21,6 +21,17 @@
         <li class="nav-item"><%= link_to "Contact", page_path("contact"), class: "nav-link" %></li>
       </ul>
       <%= render "shared/search_form" %>
+      <ul class="navbar-nav ms-lg-3">
+        <% if user_signed_in? %>
+          <li class="nav-item"><%= link_to "My account", edit_user_registration_path, class: "nav-link" %></li>
+          <li class="nav-item">
+            <%= button_to "Log out", destroy_user_session_path, method: :delete, class: "btn btn-link nav-link" %>
+          </li>
+        <% else %>
+          <li class="nav-item"><%= link_to "Log in", new_user_session_path, class: "nav-link" %></li>
+          <li class="nav-item"><%= link_to "Sign up", new_user_registration_path, class: "nav-link" %></li>
+        <% end %>
+      </ul>
     </div>
   </div>
 </nav>
