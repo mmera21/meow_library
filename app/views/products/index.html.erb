@@ -5,5 +5,6 @@
   <p class="lead mb-0">A cat friendly independent bookstore in Osborne Village, now shipping across Canada.</p>
 </div>
 
-<h2 class="h4 mb-3">All books <small class="text-muted">(<%= @products.total_count %>)</small></h2>
+<%= render "products/filters" %>
+<h2 class="h4 mb-3"><%= @heading %> <small class="text-muted">(<%= @products.total_count %>)</small></h2>
 <%= render "products/grid", products: @products %>

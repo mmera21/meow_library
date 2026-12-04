@@ -1,0 +1,12 @@
+<nav aria-label="Filter books" class="mb-3">
+  <ul class="nav nav-pills gap-2">
+    <li class="nav-item">
+      <%= link_to "All books", root_path, class: ["nav-link", ("active" if @filter.nil?)] %>
+    </li>
+    <% ProductsController::FILTERS.each do |key, filter| %>
+      <li class="nav-item">
+        <%= link_to filter[:label], root_path(filter: key), class: ["nav-link", ("active" if @filter == key)] %>
+      </li>
+    <% end %>
+  </ul>
+</nav>

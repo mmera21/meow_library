@@ -19,6 +19,14 @@ class Product < ApplicationRecord
   validate :sale_price_lower_than_price
   validate :image_must_be_jpeg_png_or_webp
 
+
+
+  RECENT = 3.days
+
+  scope :discounted, -> { where(on_sale: true) }
+  scope :new_arrivals, -> { where(created_at: RECENT.ago..) }
+  scope :recently_updated, -> { where(updated_at: RECENT.ago..).where(created_at: ...RECENT.ago) }
+
   def self.ransackable_attributes(_auth_object = nil)
     %w[title author price on_sale created_at updated_at]
   end
