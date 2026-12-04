@@ -8,4 +8,13 @@ class User < ApplicationRecord
   validates :postal_code, format: { with: /\A[A-Za-z]\d[A-Za-z] ?\d[A-Za-z]\d\z/, message: "must look like R3L 1Y5" },
                           allow_blank: true
   validates :address, :city, length: { maximum: 255 }
+  validates :address, :city, :postal_code, :province, presence: true, on: :checkout
+
+  def checkout_ready?
+    [address, city, postal_code, province].all?(&:present?)
+  end
+
+  def shipping_address_line
+    "#{address}, #{city}, #{province.code} #{postal_code.upcase}"
+  end
 end

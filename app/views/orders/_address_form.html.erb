@@ -1,0 +1,5 @@
+<%= form_with model: current_user, url: checkout_address_path, method: :patch do |f| %>
+  <%= render "devise/shared/error_messages", resource: current_user %>
+  <%= render "devise/registrations/address_fields", f: f %>
+  <%= f.submit "Save address", class: "btn btn-dark" %>
+<% end %>
