@@ -1,0 +1,13 @@
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><%= link_to "Home", root_path %></li>
+    <% crumbs.each_with_index do |(label, path), index| %>
+      <% if index == crumbs.size - 1 %>
+        <li class="breadcrumb-item active" aria-current="page"><%= label %></li>
+      <% else %>
+        <li class="breadcrumb-item"><%= link_to label, path %></li>
+      <% end %>
+    <% end %>
+  </ol>
+</nav>
