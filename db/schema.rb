@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_11_20_182010) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_04_140111) do
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
     t.text "body"
@@ -87,9 +87,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_20_182010) do
     t.integer "user_id", null: false
     t.string "status", default: "pending", null: false
     t.decimal "subtotal", precision: 10, scale: 2
-    t.decimal "gst_rate", precision: 5, scale: 4
-    t.decimal "pst_rate", precision: 5, scale: 4
-    t.decimal "hst_rate", precision: 5, scale: 4
+    t.decimal "gst_rate", precision: 6, scale: 5
+    t.decimal "pst_rate", precision: 6, scale: 5
+    t.decimal "hst_rate", precision: 6, scale: 5
     t.decimal "total", precision: 10, scale: 2
     t.string "shipping_address"
     t.string "stripe_payment_id"
@@ -134,9 +134,9 @@ ActiveRecord::Schema[7.2].define(version: 2026_11_20_182010) do
   create_table "provinces", force: :cascade do |t|
     t.string "name"
     t.string "code"
-    t.decimal "gst_rate", precision: 5, scale: 4
-    t.decimal "pst_rate", precision: 5, scale: 4
-    t.decimal "hst_rate", precision: 5, scale: 4
+    t.decimal "gst_rate", precision: 6, scale: 5
+    t.decimal "pst_rate", precision: 6, scale: 5
+    t.decimal "hst_rate", precision: 6, scale: 5
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
