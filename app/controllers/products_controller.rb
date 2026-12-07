@@ -2,8 +2,8 @@ class ProductsController < ApplicationController
   PER_PAGE = 12
 
   FILTERS = {
-    "sale" => { scope: :discounted, label: "On sale" },
-    "new" => { scope: :new_arrivals, label: "New arrivals" },
+    "sale"    => { scope: :discounted, label: "On sale" },
+    "new"     => { scope: :new_arrivals, label: "New arrivals" },
     "updated" => { scope: :recently_updated, label: "Recently updated" }
   }.freeze
 

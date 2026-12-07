@@ -1,4 +1,8 @@
 class Product < ApplicationRecord
+  RECENT = 3.days
+  SEARCH_SQL = "LOWER(products.title) LIKE :term OR " \
+               "LOWER(products.description) LIKE :term".freeze
+
   has_many :product_categories, dependent: :destroy
   has_many :categories, through: :product_categories
   has_many :order_items, dependent: :restrict_with_error
@@ -19,13 +23,15 @@ class Product < ApplicationRecord
   validate :sale_price_lower_than_price
   validate :image_must_be_jpeg_png_or_webp
 
-
-
-  RECENT = 3.days
-
   scope :discounted, -> { where(on_sale: true) }
   scope :new_arrivals, -> { where(created_at: RECENT.ago..) }
   scope :recently_updated, -> { where(updated_at: RECENT.ago..).where(created_at: ...RECENT.ago) }
+  scope :matching, lambda { |keyword|
+    where(SEARCH_SQL, term: "%#{sanitize_sql_like(keyword.downcase)}%")
+  }
+  scope :in_category, lambda { |category_id|
+    where(id: ProductCategory.where(category_id: category_id).select(:product_id))
+  }
 
   def self.ransackable_attributes(_auth_object = nil)
     %w[title author price on_sale created_at updated_at]
@@ -37,17 +43,8 @@ class Product < ApplicationRecord
 
   def self.keyword_search(keyword, category_id = nil)
     products = all
-
-    if keyword.present?
-      term = "%#{sanitize_sql_like(keyword.downcase)}%"
-      products = products.where("LOWER(products.title) LIKE :term OR LOWER(products.description) LIKE :term",
-                                term: term)
-    end
-
-    if category_id.present?
-      products = products.where(id: ProductCategory.where(category_id: category_id).select(:product_id))
-    end
-
+    products = products.matching(keyword) if keyword.present?
+    products = products.in_category(category_id) if category_id.present?
     products
   end
 
