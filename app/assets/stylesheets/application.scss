@@ -1,7 +1,7 @@
 // Meow Library storefront theme
 // SCSS features used: variables, nesting, inheritance (@extend) and operators
 
-// ---------- Palette ----------
+// ----- Palette -----
 $ink: #2e1a24;
 $berry: #8c2f5a;
 $berry-dark: #6e2246;
@@ -11,14 +11,14 @@ $paper: #fff7fa;
 $line: #ecc4d5;
 $white: #fff;
 
-// ---------- Type and spacing ----------
+// ------- Type and spacing -------
 $font-display: "Young Serif", Georgia, serif;
 $font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
 $space: 0.5rem;
 $radius: 0.75rem;
 $cover-height: 240px;
 
-// ---------- Inheritance ----------
+// ------- Inheritance ------
 %display-type {
   font-family: $font-display;
   font-weight: 400;
@@ -30,7 +30,7 @@ $cover-height: 240px;
   background: $petal;
 }
 
-// ---------- Bootstrap theme ----------
+// -------- Bootstrap theme -------
 :root {
   --bs-body-bg: #{$paper};
   --bs-body-color: #{$ink};
@@ -54,7 +54,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-// ---------- Buttons and forms ----------
+// ------- Buttons and forms -------
 .btn-dark {
   --bs-btn-bg: #{$berry};
   --bs-btn-border-color: #{$berry};
@@ -86,7 +86,7 @@ a {
   }
 }
 
-// ---------- Navbar ----------
+// ------ Navbar --------
 .site-navbar {
   background: $berry;
 
@@ -119,7 +119,7 @@ a {
   }
 }
 
-// ---------- Home banner ----------
+// ------- Home banner ---
 .hero {
   background: $berry;
   color: $white;
@@ -140,7 +140,7 @@ a {
   }
 }
 
-// ---------- Book cards ----------
+// ---------- Book cards ---
 .card {
   border-color: $line;
   border-radius: $radius;
@@ -177,7 +177,7 @@ a {
   font-size: $space * 6;
 }
 
-// ---------- Badges ----------
+// ---------- Badges ---
 .badge.bg-danger {
   background: $rose !important;
 }
@@ -188,7 +188,7 @@ a {
   font-weight: 500;
 }
 
-// ---------- Pagination and tables ----------
+// ---------- Pagination and tables ----
 .pagination {
   --bs-pagination-color: #{$berry};
   --bs-pagination-hover-color: #{$berry-dark};
@@ -202,8 +202,25 @@ a {
   --bs-table-bg: transparent;
 }
 
-// ---------- Footer ----------
+// ---------- Footer ----
 .site-footer {
   background: $ink;
   color: rgba($white, 0.8);
+}
+
+
+// ---------- Filter pills ----
+.nav-pills {
+  --bs-nav-pills-link-active-bg: #{$berry};
+  --bs-nav-link-color: #{$berry};
+  --bs-nav-link-hover-color: #{$berry-dark};
+}
+
+
+// ----- Breadcrumbs ---
+.breadcrumb {
+  --bs-breadcrumb-divider: "›";
+  --bs-breadcrumb-divider-color: #{$rose};
+  --bs-breadcrumb-item-active-color: #{rgba($ink, 0.65)};
+  font-size: 0.9rem;
 }

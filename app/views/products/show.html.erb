@@ -1,4 +1,8 @@
 <% content_for :title, "#{@product.title} | Meow Library" %>
+
+<%= render "shared/breadcrumbs", crumbs: [[@category.name, nil]] %>
+<%= render "shared/breadcrumbs", crumbs: [[@page.title, nil]] %>
+<%= render "shared/breadcrumbs", crumbs: [["Search", nil]] %>
 <% genre = @product.categories.first %>
 <%= render "shared/breadcrumbs",
            crumbs: [(genre && [genre.name, category_path(genre)]), [@product.title, nil]].compact %>

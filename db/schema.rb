@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_12_04_140111) do
+ActiveRecord::Schema[7.2].define(version: 2026_12_07_173413) do
   create_table "active_admin_comments", force: :cascade do |t|
     t.string "namespace"
     t.text "body"
@@ -139,6 +139,8 @@ ActiveRecord::Schema[7.2].define(version: 2026_12_04_140111) do
     t.decimal "hst_rate", precision: 6, scale: 5
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_provinces_on_code", unique: true
+    t.index ["name"], name: "index_provinces_on_name", unique: true
   end
 
   create_table "users", force: :cascade do |t|

@@ -23,7 +23,9 @@
         <summary>Change address</summary>
         <div class="mt-3"><%= render "orders/address_form" %></div>
       </details>
-      <%= button_to "Place order", orders_path, class: "btn btn-dark w-100" %>
+        <%= button_to "Place order and pay", orders_path, class: "btn btn-dark w-100",
+                                            form: { data: { turbo: false } } %>
+      <p class="small text-muted mt-2">You will pay securely on Stripe's page. Test card: 4242 4242 4242 4242.</p>
     </div>
   </div>
 <% end %>

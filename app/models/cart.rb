@@ -30,12 +30,12 @@ class Cart
     items.delete(product_id.to_s)
   end
 
-  def clear
-    items.clear
-  end
+  delegate :clear, to: :items
 
   def lines
-    products = Product.with_attached_image.where(id: items.keys).index_by { |product| product.id.to_s }
+    products = Product.with_attached_image.where(id: items.keys).index_by do |product|
+      product.id.to_s
+    end
     items.filter_map { |id, quantity| Line.new(products[id], quantity) if products[id] }
   end
 
@@ -43,9 +43,7 @@ class Cart
     items.values.sum
   end
 
-  def empty?
-    items.empty?
-  end
+  delegate :empty?, to: :items
 
   def subtotal
     lines.sum(&:total)
