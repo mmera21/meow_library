@@ -66,3 +66,8 @@ gem "activeadmin", "~> 3.3"
 gem "sassc-rails", "~> 2.1"
 
 gem "kaminari", "~> 1.3"
+
+gem "rubocop", "~> 1.92", :group => :development
+gem "rubocop-rails", "~> 2.38", :group => :development
+
+gem "stripe", "~> 21.1"

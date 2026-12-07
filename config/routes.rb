@@ -11,7 +11,12 @@ Rails.application.routes.draw do
 
   resource :cart, only: %i[show]
   resources :cart_items, only: %i[create update destroy]
-  resources :orders, only: %i[index show new create]
+    resources :orders, only: %i[index show new create] do
+    member do
+      post :pay
+      get :success
+    end
+  end
   patch "checkout/address", to: "orders#update_address", as: :checkout_address
 
   get "up" => "rails/health#show", as: :rails_health_check
